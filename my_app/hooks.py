@@ -5,6 +5,7 @@ app_description = "hallo"
 app_email = "tsads136@gmail.com"
 app_license = "mit"
 
+
 # Apps
 # ------------------
 
@@ -241,4 +242,8 @@ app_license = "mit"
 # default_log_clearing_doctypes = {
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
+
+fixtures = [
+    "Custom Field",
+]
 
