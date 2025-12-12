@@ -5,7 +5,6 @@ app_description = "hallo"
 app_email = "tsads136@gmail.com"
 app_license = "mit"
 
-
 # Apps
 # ------------------
 
@@ -27,7 +26,7 @@ app_license = "mit"
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/my_app/css/my_app.css"
-# app_include_js = "/assets/my_app/js/my_app.js"
+app_include_js = "/assets/my_app/js/redirect_to_profile.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/my_app/css/my_app.css"
@@ -247,3 +246,11 @@ fixtures = [
     "Custom Field",
 ]
 
+# Custom: include JS per DocType
+doctype_js = {"Company": "public/js/company.js"}
+
+# Session/Login Events
+# Ensure employee users land on the Company Dashboard and get company defaults
+on_session_creation = [
+    "my_app.api.login.on_session_creation",
+]
