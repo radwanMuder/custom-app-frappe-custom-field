@@ -476,12 +476,17 @@ def update_application_status(application_id: str, status: str) -> Dict:
     doc.save(ignore_permissions=True)
     doc.reload()
 
-    job_lookup = _get_job_details([doc.job_opening or doc.job_name or doc.job_title])
+    job_reference = (
+        doc.get("job_opening")
+        or doc.get("job_name")
+        or doc.get("job_title")
+    )
+    job_lookup = _get_job_details([job_reference])
     company_lookup = _get_company_details(
         [
-            doc.company
-            or doc.custom_company
-            or job_lookup.get(doc.job_opening or doc.job_name or doc.job_title, {}).get("company")
+            doc.get("company")
+            or doc.get("custom_company")
+            or job_lookup.get(job_reference, {}).get("company")
         ]
     )
 
